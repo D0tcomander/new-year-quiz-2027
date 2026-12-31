@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#a91632">
+  <meta name="description" content="Большая новогодняя викторина: 30 вопросов, 5 раундов и праздничная битва умов.">
+  <title>Ну что, эрудиты? — Большая новогодняя викторина</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./questions.js"></script>
+  <script defer src="./script.js"></script>
+</head>
+<body>
+  <div class="snow" id="snow" aria-hidden="true"></div>
+  <div class="garland" aria-hidden="true"></div>
+  <div class="page">
+    <header class="topbar">
+      <button class="brand" id="home" aria-label="На главный экран"><span class="brand-icon" aria-hidden="true">✦</span><span>Ну что, эрудиты?</span></button>
+      <div class="tools">
+        <button id="sound" class="tool" aria-label="Настройки звука" title="Настройки звука"><span aria-hidden="true">♫</span><span class="tool-text">Звук</span></button>
+        <button id="motion" class="tool" aria-label="Настройки анимации" title="Настройки анимации"><span aria-hidden="true">✦</span><span class="tool-text">Эффекты</span></button>
+        <button id="full" class="tool" aria-label="Полноэкранный режим" title="Полноэкранный режим"><span aria-hidden="true">⛶</span><span class="tool-text">На весь экран</span></button>
+      </div>
+    </header>
+    <main id="stage" aria-label="Игровой экран"></main>
+    <footer><span>Большая новогодняя викторина</span><strong>С Новым 2027 годом! ✨</strong></footer>
+  </div>
+  <dialog id="settings">
+    <form method="dialog" class="dialog-body">
+      <button class="close" value="close" aria-label="Закрыть">×</button>
+      <h2>Настройки звука</h2>
+      <label class="switch-row"><span>Фоновая музыка</span><input id="musicOn" type="checkbox"></label>
+      <label class="range-row"><span>Громкость музыки</span><input id="musicVol" type="range" min="0" max="100"></label>
+      <label class="switch-row"><span>Звуковые эффекты</span><input id="fxOn" type="checkbox"></label>
+      <label class="range-row"><span>Громкость эффектов</span><input id="fxVol" type="range" min="0" max="100"></label>
+      <p class="hint" id="audioStatus" role="status"></p>
+      <button class="btn red" value="close">Готово</button>
+    </form>
+  </dialog>
+  <dialog id="confirm">
+    <form method="dialog" class="dialog-body">
+      <h2 id="confirmTitle"></h2><p id="confirmText"></p>
+      <div class="actions"><button class="btn plain" value="cancel">Отмена</button><button class="btn red" id="confirmAction" value="yes">Да, продолжить</button></div>
+    </form>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+</body></html>
